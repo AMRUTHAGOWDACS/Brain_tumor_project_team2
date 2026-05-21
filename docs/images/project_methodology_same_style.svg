@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1050" viewBox="0 0 1800 1050">
+  <defs>
+    <style>
+      .title { font: 700 48px 'Times New Roman', serif; fill: #111; }
+      .section { font: 700 44px 'Times New Roman', serif; fill: #111; }
+      .boxTitle { font: 700 28px 'Arial', sans-serif; fill: #111; }
+      .step { font: 500 24px 'Arial', sans-serif; fill: #202020; }
+      .small { font: 500 20px 'Arial', sans-serif; fill: #202020; }
+      .legend { font: 600 24px 'Arial', sans-serif; fill: #1a1a1a; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2d3d"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1800" height="1050" fill="#f7f8fb"/>
+  <text x="900" y="78" text-anchor="middle" class="title">Project Methodology (Hybrid ViT Pipeline)</text>
+
+  <!-- Column backgrounds -->
+  <rect x="90" y="140" rx="42" ry="42" width="520" height="790" fill="#c8efd0" stroke="#2e5d46" stroke-width="3" filter="url(#shadow)"/>
+  <rect x="640" y="140" rx="42" ry="42" width="620" height="790" fill="#cfe6f8" stroke="#365f85" stroke-width="3" filter="url(#shadow)"/>
+  <rect x="1290" y="140" rx="42" ry="42" width="420" height="790" fill="#efd0ea" stroke="#764a75" stroke-width="3" filter="url(#shadow)"/>
+
+  <text x="350" y="200" text-anchor="middle" class="section">Preprocessing</text>
+  <text x="950" y="200" text-anchor="middle" class="section">Feature Extraction &amp; Modeling</text>
+  <text x="1500" y="200" text-anchor="middle" class="section">Evaluation &amp; Output</text>
+
+  <!-- Preprocessing steps -->
+  <rect x="170" y="250" rx="20" ry="20" width="360" height="88" fill="#f7f7f7" stroke="#1f2d3d" stroke-width="2.5"/>
+  <text x="350" y="304" text-anchor="middle" class="step">MRI Dataset + Manifests</text>
+
+  <line x1="350" y1="338" x2="350" y2="378" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="150" y="390" rx="20" ry="20" width="400" height="98" fill="#f7f7f7" stroke="#1f2d3d" stroke-width="2.5"/>
+  <text x="350" y="440" text-anchor="middle" class="step">Resize 224x224 + Normalize</text>
+  <text x="350" y="468" text-anchor="middle" class="small">(ImageNet mean/std)</text>
+
+  <line x1="350" y1="488" x2="350" y2="528" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="150" y="540" rx="20" ry="20" width="400" height="98" fill="#f7f7f7" stroke="#1f2d3d" stroke-width="2.5"/>
+  <text x="350" y="592" text-anchor="middle" class="step">Train-only Augmentation</text>
+  <text x="350" y="620" text-anchor="middle" class="small">(Flip + Rotation)</text>
+
+  <line x1="350" y1="638" x2="350" y2="678" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="130" y="690" rx="20" ry="20" width="440" height="118" fill="#f7f7f7" stroke="#1f2d3d" stroke-width="2.5"/>
+  <text x="350" y="744" text-anchor="middle" class="step">Stratified Group Split</text>
+  <text x="350" y="772" text-anchor="middle" class="small">Train / Validation / Test</text>
+
+  <!-- Modeling steps -->
+  <rect x="770" y="250" rx="20" ry="20" width="360" height="88" fill="#f7f7f7" stroke="#1f2d3d" stroke-width="2.5"/>
+  <text x="950" y="304" text-anchor="middle" class="step">Stage 1 ViT Classifier</text>
+
+  <line x1="950" y1="338" x2="950" y2="372" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="700" y="384" rx="20" ry="20" width="500" height="96" fill="#f7f7f7" stroke="#1f2d3d" stroke-width="2.5"/>
+  <text x="950" y="436" text-anchor="middle" class="step">Freeze Backbone then Fine-tune</text>
+  <text x="950" y="464" text-anchor="middle" class="small">Transfer learning schedule</text>
+
+  <line x1="950" y1="480" x2="950" y2="514" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="730" y="526" rx="20" ry="20" width="440" height="90" fill="#f7f7f7" stroke="#1f2d3d" stroke-width="2.5"/>
+  <text x="950" y="579" text-anchor="middle" class="step">Stage 2 ViT Classifier</text>
+
+  <line x1="950" y1="616" x2="950" y2="650" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="710" y="662" rx="20" ry="20" width="480" height="118" fill="#f7f7f7" stroke="#1f2d3d" stroke-width="2.5"/>
+  <text x="950" y="716" text-anchor="middle" class="step">Class-weighted Loss + Early Stopping</text>
+  <text x="950" y="744" text-anchor="middle" class="small">Best checkpoint selection</text>
+
+  <!-- Evaluation steps -->
+  <rect x="1360" y="250" rx="20" ry="20" width="280" height="118" fill="#f7f7f7" stroke="#1f2d3d" stroke-width="2.5"/>
+  <text x="1500" y="304" text-anchor="middle" class="step">Metrics</text>
+  <text x="1500" y="332" text-anchor="middle" class="small">Acc / Precision / Recall</text>
+  <text x="1500" y="356" text-anchor="middle" class="small">F1 / Specificity / Macro-F1</text>
+
+  <line x1="1500" y1="368" x2="1500" y2="408" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="1360" y="420" rx="20" ry="20" width="280" height="98" fill="#f7f7f7" stroke="#1f2d3d" stroke-width="2.5"/>
+  <text x="1500" y="474" text-anchor="middle" class="step">Confusion Matrix</text>
+
+  <line x1="1500" y1="518" x2="1500" y2="558" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="1360" y="570" rx="20" ry="20" width="280" height="98" fill="#f7f7f7" stroke="#1f2d3d" stroke-width="2.5"/>
+  <text x="1500" y="624" text-anchor="middle" class="step">Per-class Report</text>
+
+  <line x1="1500" y1="668" x2="1500" y2="708" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="1335" y="720" rx="20" ry="20" width="330" height="128" fill="#f7f7f7" stroke="#1f2d3d" stroke-width="2.5"/>
+  <text x="1500" y="774" text-anchor="middle" class="step">Final Output</text>
+  <text x="1500" y="802" text-anchor="middle" class="small">Tumor Presence + Tumor Type</text>
+  <text x="1500" y="828" text-anchor="middle" class="small">(with confidence)</text>
+
+  <!-- cross-column arrows -->
+  <line x1="570" y1="748" x2="770" y2="294" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="1190" y1="726" x2="1360" y2="308" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- legend -->
+  <rect x="90" y="952" rx="14" ry="14" width="1620" height="70" fill="#ffffff" stroke="#d1d5db"/>
+  <rect x="130" y="972" rx="8" ry="8" width="34" height="34" fill="#c8efd0" stroke="#2e5d46"/>
+  <text x="180" y="996" class="legend">Preprocessing</text>
+  <rect x="420" y="972" rx="8" ry="8" width="34" height="34" fill="#cfe6f8" stroke="#365f85"/>
+  <text x="470" y="996" class="legend">Feature extraction and modeling</text>
+  <rect x="980" y="972" rx="8" ry="8" width="34" height="34" fill="#efd0ea" stroke="#764a75"/>
+  <text x="1030" y="996" class="legend">Evaluation and output</text>
+</svg>

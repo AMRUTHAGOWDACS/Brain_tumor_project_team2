@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1450" viewBox="0 0 2400 1450">
+  <defs>
+    <style>
+      .objectiveTitle { font: 700 60px 'Arial', sans-serif; fill: #161616; }
+      .objectiveBody { font: 500 28px 'Arial', sans-serif; fill: #2f3742; }
+      .boxText { font: 500 24px 'Arial', sans-serif; fill: #202020; }
+      .boxTextSmall { font: 500 21px 'Arial', sans-serif; fill: #303030; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#27384a"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="2400" height="1450" fill="#f7f8fb"/>
+
+  <!-- Column 1 -->
+  <rect x="60" y="18" rx="34" ry="34" width="500" height="1412" fill="#cfead7" stroke="#2f7a53" stroke-width="4" filter="url(#shadow)"/>
+  <text x="310" y="110" text-anchor="middle" class="objectiveTitle">Objective 1</text>
+  <text x="310" y="170" text-anchor="middle" class="objectiveBody">
+    <tspan x="310" dy="0">Detect and classify tumors</tspan>
+    <tspan x="310" dy="36">using a two-stage ViT</tspan>
+    <tspan x="310" dy="36">framework</tspan>
+  </text>
+
+  <rect x="92" y="305" rx="18" ry="18" width="436" height="138" fill="#f7f7f7" stroke="#4b5a6a" stroke-width="2.5"/>
+  <text x="310" y="365" text-anchor="middle" class="boxText">
+    <tspan x="310" dy="0">Public MRI dataset</tspan>
+    <tspan x="310" dy="32">plus manifests</tspan>
+  </text>
+
+  <line x1="310" y1="443" x2="310" y2="482" stroke="#27384a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="92" y="500" rx="18" ry="18" width="436" height="138" fill="#f7f7f7" stroke="#4b5a6a" stroke-width="2.5"/>
+  <text x="310" y="560" text-anchor="middle" class="boxText">
+    <tspan x="310" dy="0">Stage 1 screening</tspan>
+    <tspan x="310" dy="32">Tumor vs No Tumor</tspan>
+  </text>
+
+  <line x1="310" y1="638" x2="310" y2="677" stroke="#27384a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="92" y="695" rx="18" ry="18" width="436" height="160" fill="#f7f7f7" stroke="#4b5a6a" stroke-width="2.5"/>
+  <text x="310" y="750" text-anchor="middle" class="boxText">
+    <tspan x="310" dy="0">Stage 2 subtype prediction</tspan>
+    <tspan x="310" dy="32">Glioma / Meningioma /</tspan>
+    <tspan x="310" dy="32">Pituitary</tspan>
+  </text>
+
+  <line x1="310" y1="855" x2="310" y2="894" stroke="#27384a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="92" y="912" rx="18" ry="18" width="436" height="168" fill="#f7f7f7" stroke="#4b5a6a" stroke-width="2.5"/>
+  <text x="310" y="972" text-anchor="middle" class="boxText">
+    <tspan x="310" dy="0">Categorized output</tspan>
+    <tspan x="310" dy="32">Tumor presence, subtype,</tspan>
+    <tspan x="310" dy="32">and confidence</tspan>
+  </text>
+
+  <!-- Column 2 -->
+  <rect x="600" y="18" rx="34" ry="34" width="500" height="1412" fill="#cfe1f3" stroke="#3a6c9a" stroke-width="4" filter="url(#shadow)"/>
+  <text x="850" y="110" text-anchor="middle" class="objectiveTitle">Objective 2</text>
+  <text x="850" y="170" text-anchor="middle" class="objectiveBody">
+    <tspan x="850" dy="0">Learn discriminative MRI</tspan>
+    <tspan x="850" dy="36">representations using</tspan>
+    <tspan x="850" dy="36">pre-trained ViTs</tspan>
+  </text>
+
+  <rect x="632" y="305" rx="18" ry="18" width="436" height="138" fill="#f7f7f7" stroke="#4b5a6a" stroke-width="2.5"/>
+  <text x="850" y="365" text-anchor="middle" class="boxText">
+    <tspan x="850" dy="0">Preprocess images</tspan>
+    <tspan x="850" dy="32">Resize 224x224 + Normalize</tspan>
+  </text>
+
+  <line x1="850" y1="443" x2="850" y2="482" stroke="#27384a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="632" y="500" rx="18" ry="18" width="436" height="138" fill="#f7f7f7" stroke="#4b5a6a" stroke-width="2.5"/>
+  <text x="850" y="560" text-anchor="middle" class="boxText">
+    <tspan x="850" dy="0">Train-only augmentation</tspan>
+    <tspan x="850" dy="32">Flip + rotation</tspan>
+  </text>
+
+  <line x1="850" y1="638" x2="850" y2="677" stroke="#27384a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="632" y="695" rx="18" ry="18" width="436" height="160" fill="#f7f7f7" stroke="#4b5a6a" stroke-width="2.5"/>
+  <text x="850" y="750" text-anchor="middle" class="boxText">
+    <tspan x="850" dy="0">Pre-trained ViT backbone</tspan>
+    <tspan x="850" dy="32">Freeze base layers first</tspan>
+    <tspan x="850" dy="32">then fine-tune</tspan>
+  </text>
+
+  <line x1="850" y1="855" x2="850" y2="894" stroke="#27384a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="632" y="912" rx="18" ry="18" width="436" height="168" fill="#f7f7f7" stroke="#4b5a6a" stroke-width="2.5"/>
+  <text x="850" y="966" text-anchor="middle" class="boxText">
+    <tspan x="850" dy="0">Separate ViT models</tspan>
+    <tspan x="850" dy="32">for Stage 1 detection</tspan>
+    <tspan x="850" dy="32">and Stage 2 classification</tspan>
+  </text>
+
+  <!-- Column 3 -->
+  <rect x="1140" y="18" rx="34" ry="34" width="500" height="1412" fill="#ddd7f0" stroke="#6653a5" stroke-width="4" filter="url(#shadow)"/>
+  <text x="1390" y="110" text-anchor="middle" class="objectiveTitle">Objective 3</text>
+  <text x="1390" y="170" text-anchor="middle" class="objectiveBody">
+    <tspan x="1390" dy="0">Sequential two-stage inference</tspan>
+    <tspan x="1390" dy="36">with confidence scoring</tspan>
+  </text>
+
+  <rect x="1172" y="305" rx="18" ry="18" width="436" height="138" fill="#f7f7f7" stroke="#4b5a6a" stroke-width="2.5"/>
+  <text x="1390" y="365" text-anchor="middle" class="boxText">
+    <tspan x="1390" dy="0">Run Stage 1 ViT detector</tspan>
+    <tspan x="1390" dy="32">tumor / no_tumor</tspan>
+  </text>
+
+  <line x1="1390" y1="443" x2="1390" y2="482" stroke="#27384a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="1172" y="500" rx="18" ry="18" width="436" height="138" fill="#f7f7f7" stroke="#4b5a6a" stroke-width="2.5"/>
+  <text x="1390" y="560" text-anchor="middle" class="boxText">
+    <tspan x="1390" dy="0">If tumor is detected</tspan>
+    <tspan x="1390" dy="32">trigger Stage 2 classifier</tspan>
+  </text>
+
+  <line x1="1390" y1="638" x2="1390" y2="677" stroke="#27384a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="1172" y="695" rx="18" ry="18" width="436" height="160" fill="#f7f7f7" stroke="#4b5a6a" stroke-width="2.5"/>
+  <text x="1390" y="750" text-anchor="middle" class="boxText">
+    <tspan x="1390" dy="0">Return tumor type ranking</tspan>
+    <tspan x="1390" dy="32">with stage-wise</tspan>
+    <tspan x="1390" dy="32">confidence scores</tspan>
+  </text>
+
+  <line x1="1390" y1="855" x2="1390" y2="894" stroke="#27384a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="1172" y="912" rx="18" ry="18" width="436" height="168" fill="#f7f7f7" stroke="#4b5a6a" stroke-width="2.5"/>
+  <text x="1390" y="966" text-anchor="middle" class="boxText">
+    <tspan x="1390" dy="0">Show confidence band</tspan>
+    <tspan x="1390" dy="32">and low-confidence</tspan>
+    <tspan x="1390" dy="32">warning when needed</tspan>
+  </text>
+
+  <!-- Column 4 -->
+  <rect x="1680" y="18" rx="34" ry="34" width="500" height="1412" fill="#ead9eb" stroke="#8f6a8b" stroke-width="4" filter="url(#shadow)"/>
+  <text x="1930" y="110" text-anchor="middle" class="objectiveTitle">Objective 4</text>
+  <text x="1930" y="170" text-anchor="middle" class="objectiveBody">
+    <tspan x="1930" dy="0">Evaluate using splits, reports,</tspan>
+    <tspan x="1930" dy="36">and reliability notes</tspan>
+  </text>
+
+  <rect x="1712" y="305" rx="18" ry="18" width="436" height="160" fill="#f7f7f7" stroke="#4b5a6a" stroke-width="2.5"/>
+  <text x="1930" y="360" text-anchor="middle" class="boxText">
+    <tspan x="1930" dy="0">Train / validation / test splits</tspan>
+    <tspan x="1930" dy="32">Grouped when patient IDs exist</tspan>
+    <tspan x="1930" dy="32">Image-level fallback otherwise</tspan>
+  </text>
+
+  <line x1="1930" y1="465" x2="1930" y2="504" stroke="#27384a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="1712" y="522" rx="18" ry="18" width="436" height="160" fill="#f7f7f7" stroke="#4b5a6a" stroke-width="2.5"/>
+  <text x="1930" y="578" text-anchor="middle" class="boxText">
+    <tspan x="1930" dy="0">Stage 1 metrics</tspan>
+    <tspan x="1930" dy="32">Accuracy, Precision, Recall,</tspan>
+    <tspan x="1930" dy="32">Specificity, F1</tspan>
+  </text>
+
+  <line x1="1930" y1="682" x2="1930" y2="721" stroke="#27384a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="1712" y="739" rx="18" ry="18" width="436" height="160" fill="#f7f7f7" stroke="#4b5a6a" stroke-width="2.5"/>
+  <text x="1930" y="794" text-anchor="middle" class="boxText">
+    <tspan x="1930" dy="0">Stage 2 metrics</tspan>
+    <tspan x="1930" dy="32">Accuracy, Macro-F1,</tspan>
+    <tspan x="1930" dy="32">per-class report</tspan>
+  </text>
+
+  <line x1="1930" y1="899" x2="1930" y2="938" stroke="#27384a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="1712" y="956" rx="18" ry="18" width="436" height="168" fill="#f7f7f7" stroke="#4b5a6a" stroke-width="2.5"/>
+  <text x="1930" y="1010" text-anchor="middle" class="boxText">
+    <tspan x="1930" dy="0">Confusion matrix plus</tspan>
+    <tspan x="1930" dy="32">documented limitations</tspan>
+    <tspan x="1930" dy="32">for academic use</tspan>
+  </text>
+
+  <!-- Arrows between objectives -->
+  <line x1="560" y1="175" x2="600" y2="175" stroke="#27384a" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="1100" y1="175" x2="1140" y2="175" stroke="#27384a" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="1640" y1="175" x2="1680" y2="175" stroke="#27384a" stroke-width="4" marker-end="url(#arrow)"/>
+</svg>

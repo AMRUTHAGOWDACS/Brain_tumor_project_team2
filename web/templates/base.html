@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}{{ site_name }}{% endblock %}</title>
+    <meta name="description" content="{{ site_description }}" />
+    <link rel="stylesheet" href="/static/styles.css?v=20260322a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="{{ body_class|default('site-body') }}">
+    <div class="page-orbs" aria-hidden="true">
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+      <div class="orb orb-three"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark">BT</span>
+          <span class="brand-copy">
+            <strong>{{ site_name }}</strong>
+            <span>Research prototype</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          {% for link in nav_links %}
+            <a href="{{ link.href }}">{{ link.label }}</a>
+          {% endfor %}
+        </nav>
+
+        <a class="button button-small button-outline" href="/#analysis">Launch analysis</a>
+      </div>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>{{ site_name }}</h2>
+          <p>{{ site_tagline }}</p>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick links</h3>
+          <div class="link-stack">
+            {% for link in footer_links %}
+              <a href="{{ link.href }}">{{ link.label }}</a>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="footer-note">
+          <h3>Usage boundary</h3>
+          <p>{{ footer_note }}</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© {{ current_year }} {{ site_name }}</span>
+        <span>Academic demonstration only</span>
+      </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

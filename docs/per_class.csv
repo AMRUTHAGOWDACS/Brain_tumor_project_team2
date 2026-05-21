@@ -1,0 +1,4 @@
+stage,class,precision,recall,f1,support
+stage2,glioma,0.9959,0.9959,0.9959,245
+stage2,meningioma,0.9919,0.9879,0.9899,247
+stage2,pituitary,0.9885,0.9923,0.9904,261

@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block title %}{{ site_name }} | Analysis Result{% endblock %}
+
+{% block content %}
+  <main class="page-shell result-shell">
+    <section class="result-hero">
+      <div class="section-heading align-left">
+        <p class="eyebrow">Analysis complete</p>
+        <h1>{{ stage1_display_label }}</h1>
+        <p>{{ decision_summary }}</p>
+      </div>
+
+      <div class="result-topline">
+        <span>File: {{ filename }}</span>
+        <span>Runtime: {{ '%.0f'|format(runtime_ms) }} ms</span>
+        <span>Generated: {{ report_timestamp }}</span>
+      </div>
+
+      <div class="result-summary-grid">
+        <article class="summary-card featured">
+          <span class="summary-label">Stage 1 screening</span>
+          <h2>{{ stage1_display_label }}</h2>
+          <p>{{ '%.2f'|format(tumor_confidence * 100) }}% confidence</p>
+        </article>
+
+        <article class="summary-card">
+          <span class="summary-label">Stage 2 subtype</span>
+          {% if type_result %}
+            <h2>{{ type_result.display_label }}</h2>
+            <p>{{ '%.2f'|format(type_result.confidence * 100) }}% confidence</p>
+          {% else %}
+            <h2>Skipped</h2>
+            <p>No subtype inference when Stage 1 does not detect tumor.</p>
+          {% endif %}
+        </article>
+
+        <article class="summary-card">
+          <span class="summary-label">Confidence band</span>
+          <h2>{{ confidence_band }}</h2>
+          <p>{{ '%.2f'|format(confidence_score * 100) }}% combined signal across executed stages</p>
+        </article>
+
+        <article class="summary-card">
+          <span class="summary-label">Deployment</span>
+          <h2>{{ device_name }}</h2>
+          <p>{{ stage1_model_name }} / {{ stage2_model_name }}</p>
+        </article>
+      </div>
+    </section>
+
+    {% if ood_warning %}
+      <section class="section-block slim-block">
+        <div class="warning-banner">
+          <strong>Uncertainty notice</strong>
+          <p>{{ ood_warning }}</p>
+        </div>
+      </section>
+    {% endif %}
+
+    <section class="section-block result-grid">
+      <article class="section-panel">
+        <div class="section-heading align-left">
+          <p class="eyebrow">Prediction trace</p>
+          <h2>Stage-wise output</h2>
+        </div>
+
+        <div class="result-stack">
+          <div class="result-card">
+            <div class="result-card-head">
+              <h3>Stage 1</h3>
+              <span class="result-badge {% if tumor_present %}positive{% else %}neutral{% endif %}">
+                {{ stage1_display_label }}
+              </span>
+            </div>
+            <div class="meter">
+              <div class="meter-fill" style="width: {{ '%.0f'|format(tumor_confidence * 100) }}%"></div>
+            </div>
+            <p>{{ '%.2f'|format(tumor_confidence * 100) }}% screening confidence</p>
+          </div>
+
+          <div class="result-card">
+            <div class="result-card-head">
+              <h3>Stage 2</h3>
+              <span class="result-badge">
+                {% if type_result %}{{ type_result.display_label }}{% else %}Not executed{% endif %}
+              </span>
+            </div>
+            {% if type_result %}
+              <div class="meter">
+                <div class="meter-fill" style="width: {{ '%.0f'|format(type_result.confidence * 100) }}%"></div>
+              </div>
+              <p>{{ '%.2f'|format(type_result.confidence * 100) }}% subtype confidence</p>
+            {% else %}
+              <p>Subtype prediction is intentionally skipped when the screening model does not detect tumor.</p>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if type_result %}
+          <div class="probability-table">
+            {% for item in type_probs %}
+              <div class="probability-row">
+                <span>{{ item.display_label }}</span>
+                <div class="meter">
+                  <div class="meter-fill" style="width: {{ '%.0f'|format(item.confidence * 100) }}%"></div>
+                </div>
+                <strong>{{ '%.2f'|format(item.confidence * 100) }}%</strong>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </article>
+    </section>
+
+    <section class="section-block">
+      <article class="section-panel">
+        <div class="section-heading align-left">
+          <p class="eyebrow">Image trace</p>
+          <h2>Preprocessing previews</h2>
+          <p>These cards now match the real inference path used by the model.</p>
+        </div>
+
+        <div class="preview-grid preview-grid-wide">
+          <article class="preview-card comparison-card">
+            <div class="comparison-card-head">
+              <p class="mini-eyebrow">Zoomed crop comparison</p>
+              <div class="comparison-card-copy">
+                <h3>Same central region, magnified without smoothing</h3>
+                <p>The left crop comes from the uploaded file. The right crop comes from the `224 x 224` inference image.</p>
+              </div>
+            </div>
+            <div class="comparison-grid">
+              <figure class="comparison-pane">
+                <div class="preview-chip">Original crop</div>
+                <img src="{{ preprocess.original_zoom }}" alt="Magnified crop from original upload" class="comparison-img" />
+                <figcaption>
+                  <strong>Source crop: {{ preprocess.zoom_original_source }} px</strong>
+                  <span>More source pixels usually preserve finer detail.</span>
+                </figcaption>
+              </figure>
+              <figure class="comparison-pane comparison-pane-accent">
+                <div class="preview-chip preview-chip-accent">Resized crop</div>
+                <img src="{{ preprocess.resized_zoom }}" alt="Magnified crop from resized model input" class="comparison-img comparison-img-accent" />
+                <figcaption>
+                  <strong>Source crop: {{ preprocess.zoom_resized_source }} px</strong>
+                  <span>Fewer source pixels make the enlarged crop look softer or blockier.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="preview-card process-card">
+            <div class="process-card-body">
+              <div class="process-card-head">
+                <p class="mini-eyebrow">Model input transform</p>
+                <h3>Tensor + normalization</h3>
+              </div>
+              <div class="process-step-list">
+                <div class="process-step">
+                  <strong>1.</strong>
+                  <span>Convert the resized RGB image to a tensor.</span>
+                </div>
+                <div class="process-step">
+                  <strong>2.</strong>
+                  <span>Normalize channels with ImageNet mean `({{ normalization_mean }})`.</span>
+                </div>
+                <div class="process-step">
+                  <strong>3.</strong>
+                  <span>Scale by ImageNet standard deviation `({{ normalization_std }})`.</span>
+                </div>
+                <div class="process-step">
+                  <strong>4.</strong>
+                  <span>Send the normalized tensor to Stage 1, then Stage 2 only if needed.</span>
+                </div>
+              </div>
+              <p class="process-note">
+                The normalized tensor is the true model input, but it is not shown as an
+                image because that representation is not visually meaningful for users.
+              </p>
+            </div>
+          </article>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-block result-grid">
+      <article class="section-panel">
+        <div class="section-heading align-left">
+          <p class="eyebrow">Technical notes</p>
+          <h2>Execution details</h2>
+        </div>
+        <div class="tech-grid">
+          <div class="meta-chip">
+            <span>Stage 1 model</span>
+            <strong>{{ stage1_model_name }}</strong>
+          </div>
+          <div class="meta-chip">
+            <span>Stage 2 model</span>
+            <strong>{{ stage2_model_name }}</strong>
+          </div>
+          <div class="meta-chip">
+            <span>Inference device</span>
+            <strong>{{ device_name }}</strong>
+          </div>
+          <div class="meta-chip">
+            <span>Runtime</span>
+            <strong>{{ '%.0f'|format(runtime_ms) }} ms</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="section-panel">
+        <div class="section-heading align-left">
+          <p class="eyebrow">Next action</p>
+          <h2>Continue from here</h2>
+        </div>
+        <div class="cta-cluster">
+          <a class="button" href="/">Analyze another MRI</a>
+          <a class="button button-secondary" href="/report">Download PDF report</a>
+        </div>
+        <p class="disclaimer-copy">
+          This output is an academic model response. It is not a diagnosis, a tumor stage,
+          or a treatment recommendation.
+        </p>
+      </article>
+    </section>
+  </main>
+{% endblock %}

@@ -1,0 +1,24 @@
+
+Stage 1 (Tumor vs No Tumor) - Unseen Samples
+/Users/armuthagowda/brain-tumor-project /data/stage1/no_tumor/train/Tr-no_1117.jpg | true=no_tumor | pred=no_tumor | conf=0.925
+/Users/armuthagowda/brain-tumor-project /data/stage1/no_tumor/test/Te-no_0347.jpg | true=no_tumor | pred=no_tumor | conf=0.870
+/Users/armuthagowda/brain-tumor-project /data/stage1/tumor/meningioma/test/Te-me_0141.jpg | true=tumor | pred=tumor | conf=0.967
+/Users/armuthagowda/brain-tumor-project /data/stage1/tumor/glioma/train/Tr-gl_1049.jpg | true=tumor | pred=tumor | conf=0.913
+/Users/armuthagowda/brain-tumor-project /data/stage1/tumor/glioma/train/Tr-gl_0752.jpg | true=tumor | pred=tumor | conf=0.996
+/Users/armuthagowda/brain-tumor-project /data/stage1/no_tumor/train/Tr-no_1501.jpg | true=no_tumor | pred=no_tumor | conf=0.924
+/Users/armuthagowda/brain-tumor-project /data/stage1/no_tumor/train/Tr-no_0993.jpg | true=no_tumor | pred=no_tumor | conf=0.522
+/Users/armuthagowda/brain-tumor-project /data/stage1/no_tumor/train/Tr-no_0791.jpg | true=no_tumor | pred=no_tumor | conf=0.964
+/Users/armuthagowda/brain-tumor-project /data/stage1/tumor/pituitary/train/Tr-pi_0194.jpg | true=tumor | pred=tumor | conf=0.991
+/Users/armuthagowda/brain-tumor-project /data/stage1/no_tumor/train/Tr-no_0034.jpg | true=no_tumor | pred=no_tumor | conf=0.879
+
+Stage 2 (Tumor Type) - Unseen Samples
+/Users/armuthagowda/brain-tumor-project /data/stage2/pituitary/train/Tr-pi_0796.jpg | true=pituitary | pred=pituitary | conf=0.998
+/Users/armuthagowda/brain-tumor-project /data/stage2/glioma/train/Tr-gl_0459.jpg | true=glioma | pred=glioma | conf=1.000
+/Users/armuthagowda/brain-tumor-project /data/stage2/glioma/test/Te-gl_0164.jpg | true=glioma | pred=glioma | conf=1.000
+/Users/armuthagowda/brain-tumor-project /data/stage2/meningioma/test/Te-me_0239.jpg | true=meningioma | pred=meningioma | conf=0.953
+/Users/armuthagowda/brain-tumor-project /data/stage2/meningioma/test/Te-me_0032.jpg | true=meningioma | pred=meningioma | conf=0.982
+/Users/armuthagowda/brain-tumor-project /data/stage2/glioma/train/Tr-gl_1218.jpg | true=glioma | pred=glioma | conf=0.919
+/Users/armuthagowda/brain-tumor-project /data/stage2/glioma/train/Tr-gl_0640.jpg | true=glioma | pred=glioma | conf=1.000
+/Users/armuthagowda/brain-tumor-project /data/stage2/glioma/train/Tr-gl_0396.jpg | true=glioma | pred=glioma | conf=1.000
+/Users/armuthagowda/brain-tumor-project /data/stage2/pituitary/train/Tr-pi_1044.jpg | true=pituitary | pred=pituitary | conf=0.987
+/Users/armuthagowda/brain-tumor-project /data/stage2/pituitary/train/Tr-pi_0154.jpg | true=pituitary | pred=pituitary | conf=0.998

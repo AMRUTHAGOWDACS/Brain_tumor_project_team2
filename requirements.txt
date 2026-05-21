@@ -1,0 +1,10 @@
+fastapi==0.110.0
+uvicorn==0.29.0
+python-multipart==0.0.22
+pillow>=10.4.0
+numpy==1.26.4
+scikit-learn==1.4.2
+torch>=2.1.0
+torchvision>=0.16.0
+timm==0.9.16
+reportlab==4.2.2

@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+
+{% block title %}{{ site_name }} | Professional MRI Screening Website{% endblock %}
+
+{% block content %}
+  <main class="page-shell">
+    <section class="hero-section">
+      <div class="hero-copy">
+        <p class="eyebrow">Clinical-style interface, academic model boundary</p>
+        <h1>A complete MRI analysis website for screening, subtype review, and structured reporting.</h1>
+        <p class="hero-lead">{{ site_description }}</p>
+
+        <div class="hero-actions">
+          <a class="button" href="#analysis">Run live analysis</a>
+          <a class="button button-secondary" href="#evidence">Review evidence</a>
+        </div>
+
+        <div class="stat-grid">
+          {% for item in hero_stats %}
+            <article class="stat-card">
+              <strong>{{ item.value }}</strong>
+              <span>{{ item.label }}</span>
+              <p>{{ item.caption }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="panel-topline">Website architecture</div>
+        <div class="hero-flow">
+          <article class="flow-card">
+            <span class="flow-step">01</span>
+            <h2>Screening</h2>
+            <p>Tumor vs no-tumor detection from a single MRI input.</p>
+          </article>
+          <article class="flow-card">
+            <span class="flow-step">02</span>
+            <h2>Subtype routing</h2>
+            <p>Glioma, meningioma, or pituitary only when Stage 1 escalates.</p>
+          </article>
+          <article class="flow-card accent-card">
+            <span class="flow-step">03</span>
+            <h2>Structured output</h2>
+            <p>Confidence bars, preprocessing previews, and PDF export from the same interface.</p>
+          </article>
+        </div>
+
+        {% if build_meta %}
+          <div class="meta-grid">
+            {% for item in build_meta %}
+              <div class="meta-chip">
+                <span>{{ item.label }}</span>
+                <strong>{{ item.value }}</strong>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="section-block" id="analysis">
+      <div class="section-heading">
+        <p class="eyebrow">Live analysis</p>
+        <h2>Upload one MRI and get a structured website response.</h2>
+        <p>
+          The workflow stays simple for users while still exposing the context needed for
+          academic demos, reviews, and technical presentations.
+        </p>
+      </div>
+
+      <div class="analysis-grid">
+        <article class="upload-card">
+          <form class="upload-form" action="/predict" method="post" enctype="multipart/form-data">
+            <div class="upload-header">
+              <h3>MRI upload workspace</h3>
+              <p>Accepted formats: JPG and PNG. One scan per analysis run.</p>
+            </div>
+
+            <label class="file-drop" id="file-drop">
+              <input type="file" name="file" accept="image/*" required />
+              <span class="file-title">Drop a brain MRI image here or click to browse</span>
+              <span class="file-subtitle" id="file-name">No file selected yet</span>
+            </label>
+
+            <div class="preview-shell" id="preview-shell" hidden>
+              <img id="preview-image" alt="Selected MRI preview" />
+            </div>
+
+            {% if error %}
+              <div class="alert">{{ error }}</div>
+            {% endif %}
+
+            <div class="form-actions">
+              <button type="submit">Analyze image</button>
+              <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <span>Running the two-stage inference pipeline...</span>
+              </div>
+            </div>
+          </form>
+        </article>
+
+        <aside class="detail-stack">
+          <article class="detail-card">
+            <p class="mini-eyebrow">What the page returns</p>
+            <div class="list-stack">
+              {% for item in analysis_outputs %}
+                <div class="list-row">
+                  <span class="list-dot"></span>
+                  <p>{{ item }}</p>
+                </div>
+              {% endfor %}
+            </div>
+          </article>
+
+          <article class="detail-card">
+            <p class="mini-eyebrow">What this interface adds</p>
+            <p>
+              Metrics, dataset scale, workflow framing, and safety notes are available
+              directly on the page instead of being buried in repository documents.
+            </p>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-block" id="platform">
+      <div class="section-heading">
+        <p class="eyebrow">Platform</p>
+        <h2>More than prediction cards.</h2>
+        <p>The website presents the model as a structured academic platform with operational context.</p>
+      </div>
+
+      <div class="feature-grid">
+        {% for card in feature_cards %}
+          <article class="feature-card">
+            <h3>{{ card.title }}</h3>
+            <p>{{ card.body }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="section-block" id="evidence">
+      <div class="section-heading">
+        <p class="eyebrow">Evidence</p>
+        <h2>Real performance and dataset scale from this repository.</h2>
+        <p>The values below are loaded from the project manifests and evaluation outputs already present in the repo.</p>
+      </div>
+
+      <div class="scoreboard-grid">
+        {% for panel in performance_panels %}
+          <article class="score-card">
+            <p class="mini-eyebrow">{{ panel.eyebrow }}</p>
+            <h3>{{ panel.title }}</h3>
+            <div class="score-value">{{ panel.headline }}</div>
+            <p>{{ panel.summary }}</p>
+            <div class="metric-stack">
+              {% for metric in panel.metrics %}
+                <div class="metric-row">
+                  <span>{{ metric.label }}</span>
+                  <strong>{{ metric.value }}</strong>
+                </div>
+              {% endfor %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      <div class="dataset-grid">
+        {% for panel in dataset_panels %}
+          <article class="dataset-card">
+            <div class="dataset-topline">{{ panel.title }}</div>
+            <div class="dataset-total">{{ panel.total }}</div>
+            <p>{{ panel.caption }}</p>
+            <div class="chip-row">
+              {% for item in panel.classes %}
+                <span class="data-chip">{{ item.label }} · {{ item.count }}</span>
+              {% endfor %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="section-block" id="workflow">
+      <div class="section-heading">
+        <p class="eyebrow">Workflow</p>
+        <h2>Five clear steps from upload to report.</h2>
+        <p>The page explains how the pipeline behaves, which matters as much as the headline output.</p>
+      </div>
+
+      <div class="timeline">
+        {% for item in workflow_steps %}
+          <article class="timeline-card">
+            <span class="timeline-step">{{ item.step }}</span>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.body }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="section-block dual-section" id="safety">
+      <div class="section-panel">
+        <div class="section-heading align-left">
+          <p class="eyebrow">Safety and limits</p>
+          <h2>Professional presentation still needs honest boundaries.</h2>
+        </div>
+        <div class="guardrail-list">
+          {% for item in guardrails %}
+            <div class="guardrail-item">
+              <span class="guardrail-mark"></span>
+              <p>{{ item }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="section-panel">
+        <div class="section-heading align-left">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions users will actually ask.</h2>
+        </div>
+        <div class="faq-list">
+          {% for item in faq_items %}
+            <details class="faq-item" {% if loop.first %}open{% endif %}>
+              <summary>{{ item.question }}</summary>
+              <p>{{ item.answer }}</p>
+            </details>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}
+
+{% block scripts %}
+  <script>
+    const fileInput = document.querySelector('input[type="file"]');
+    const fileName = document.getElementById("file-name");
+    const loading = document.getElementById("loading");
+    const form = document.querySelector("form.upload-form");
+    const dropZone = document.getElementById("file-drop");
+    const previewShell = document.getElementById("preview-shell");
+    const previewImage = document.getElementById("preview-image");
+
+    fileInput?.addEventListener("change", (event) => {
+      const target = event.target;
+      if (!target || !target.files || target.files.length === 0) {
+        fileName.textContent = "No file selected yet";
+        previewShell.hidden = true;
+        previewImage.removeAttribute("src");
+        return;
+      }
+
+      const file = target.files[0];
+      fileName.textContent = file.name;
+      previewImage.src = URL.createObjectURL(file);
+      previewShell.hidden = false;
+    });
+
+    form?.addEventListener("submit", () => {
+      loading.classList.add("active");
+    });
+
+    ["dragenter", "dragover"].forEach((eventName) => {
+      dropZone?.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        dropZone.classList.add("active");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((eventName) => {
+      dropZone?.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        dropZone.classList.remove("active");
+      });
+    });
+  </script>
+{% endblock %}

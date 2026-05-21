@@ -1,0 +1,4 @@
+path,filename,stage1_label,stage1_confidence,tumor_present,stage2_label,stage2_confidence,ood_warning,runtime_ms,stage2_prob_glioma,stage2_prob_meningioma,stage2_prob_pituitary
+data/stage2/glioma/test/Te-glTr_0000.jpg,Te-glTr_0000.jpg,no_tumor,0.7790,false,,,,14.3,,,
+data/stage2/glioma/test/Te-glTr_0001.jpg,Te-glTr_0001.jpg,tumor,0.9717,true,glioma,0.9963,,13.0,0.9963,0.0019,0.0018
+data/stage2/glioma/test/Te-glTr_0002.jpg,Te-glTr_0002.jpg,tumor,0.9833,true,glioma,0.9999,,12.5,0.9999,0.0001,0.0000
